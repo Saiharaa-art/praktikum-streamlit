@@ -10,6 +10,12 @@ st.set_page_config(page_title="Dasbor Penjualan (Deploy)", layout="wide")
 
 VERSI = "1.1"
 
+# Penanda lingkungan aplikasi
+if "LINGKUNGAN" in st.secrets:
+    st.info("MODE SERVER")
+else:
+    st.info("MODE LOKAL")
+
 KOLOM_WAJIB = {
     "id_transaksi", "tanggal", "produk", "kategori",
     "wilayah", "jumlah", "harga_satuan",
